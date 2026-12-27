@@ -1,7 +1,11 @@
+from decimal import Decimal
+
 from booking.services import BookingError, has_departed, locked_transaction
 from core.models import Aircraft, Flight
 
 FLIGHT_STATUSES = ["Scheduled", "Delayed", "Departed", "Cancelled"]
+# Keeps 9 First-class tickets (x2.5) within the DECIMAL(10,2) price columns.
+MAX_BASE_PRICE = Decimal("4000000")
 
 
 def save_flight(data, flight_id=None):
@@ -12,6 +16,9 @@ def save_flight(data, flight_id=None):
         raise BookingError("زمان رسیدن باید بعد از زمان حرکت باشد.")
     if data["base_price"] <= 0:
         raise BookingError("قیمت پایه باید بیشتر از صفر باشد.")
+
+    if data["base_price"] > MAX_BASE_PRICE:
+        raise BookingError(f"قیمت پایه نمی‌تواند بیشتر از {MAX_BASE_PRICE} دلار باشد.")
 
     with locked_transaction():
         flight = Flight.objects.select_for_update().get(pk=flight_id) if flight_id else Flight()

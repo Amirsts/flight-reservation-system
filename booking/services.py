@@ -3,7 +3,7 @@ import re
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta, timezone as dt_timezone
+from datetime import date, datetime, time, timezone as dt_timezone
 from decimal import Decimal
 
 from django.db import IntegrityError, OperationalError, transaction
@@ -83,7 +83,8 @@ def search_flights(origin=None, destination=None, day=None):
         flights = flights.filter(arrival_airport=destination)
     if day:
         start = datetime.combine(day, time.min, tzinfo=dt_timezone.utc)
-        flights = flights.filter(departure_time__gte=start, departure_time__lt=start + timedelta(days=1))
+        flights = flights.filter(departure_time__gte=start,
+                                 departure_time__lte=datetime.combine(day, time.max, tzinfo=dt_timezone.utc))
     return flights.select_related(
         "departure_airport", "arrival_airport", "aircraft__airline"
     ).order_by("departure_time")

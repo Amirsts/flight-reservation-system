@@ -162,3 +162,14 @@ class FlightRuleTests(FrozenTimeMixin, TestCase):
     def test_price_change_keeps_old_ticket_prices(self):
         save_flight(self.data(base_price=Decimal("999")), flight_id=101)
         self.assertEqual(Ticket.objects.get(pk=1).price, Decimal("260.00"))
+
+    def test_base_price_upper_limit(self):
+        with self.assertRaises(services.BookingError):
+            save_flight(self.data(base_price=Decimal("4000000.01")), flight_id=101)
+
+
+class SearchEdgeTests(FrozenTimeMixin, TestCase):
+    def test_last_possible_date_does_not_crash(self):
+        from datetime import date
+        self.assertEqual(list(services.search_flights(day=date.max)), [])
+        self.assertEqual([f.pk for f in services.search_flights(day=date(2027, 1, 10))], [101])
