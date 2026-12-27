@@ -1,0 +1,8 @@
+<div class="route">
+  <div><span class="iata">{{ flight.departure_airport.iata_code }}</span><span>{{ flight.departure_airport.city }}</span>
+    <strong class="clock" dir="ltr">{{ flight.departure_time|date:"H:i" }}</strong><time dir="ltr">{{ flight.departure_time|date:"Y-m-d" }} UTC</time></div>
+  <div class="route-mid"><span class="duration" data-dep="{{ flight.departure_time|date:'c' }}" data-arr="{{ flight.arrival_time|date:'c' }}"></span>
+    <div class="route-line"><span class="route-plane">{% include "_plane.html" %}</span></div><span dir="ltr">{{ flight.flight_number }}</span></div>
+  <div><span class="iata">{{ flight.arrival_airport.iata_code }}</span><span>{{ flight.arrival_airport.city }}</span>
+    <strong class="clock" dir="ltr">{{ flight.arrival_time|date:"H:i" }}</strong><time dir="ltr">{{ flight.arrival_time|date:"Y-m-d" }} UTC</time></div>
+</div>

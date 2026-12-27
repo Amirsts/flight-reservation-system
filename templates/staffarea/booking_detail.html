@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">رزرو {{ booking.pk }} — {{ booking.customer }}</h1>
+{% include "booking/_tickets.html" %}
+{% if booking.status != "Cancelled" %}
+  {% if due > 0 and tickets %}<form method="post" class="panel narrow row g-3">{% csrf_token %}<h2 class="h5">ثبت پرداخت حضوری</h2>
+    {% include "_form.html" %}<div><button class="btn btn-accent">ثبت پرداخت</button></div></form>{% endif %}
+  <form method="post" action="{% url 'staff:cancel' booking.pk %}" data-confirm="این رزرو لغو شود؟">{% csrf_token %}<button class="btn btn-outline-danger">لغو رزرو</button></form>
+{% endif %}
+{% endblock %}

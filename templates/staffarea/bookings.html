@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">همه رزروها</h1>
+<p>{% for s in statuses %}<a class="btn btn-sm {% if s == status %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status={{ s }}">{{ s }}</a> {% endfor %}<a class="btn btn-sm btn-link" href="?">همه</a></p>
+<div class="table-responsive panel"><table class="table">
+  <thead><tr><th>شماره</th><th>مشتری</th><th>تاریخ (UTC)</th><th>وضعیت</th><th>بلیت</th><th></th></tr></thead>
+  <tbody>{% for b in page %}<tr><td>{{ b.pk }}</td><td>{{ b.customer }}</td><td dir="ltr">{{ b.booking_date|date:"Y-m-d H:i" }}</td>
+    <td><span class="status status-{{ b.status }}">{{ b.status }}</span></td><td>{{ b.ticket_count }}</td>
+    <td><a href="{% url 'staff:booking' b.pk %}">جزئیات</a></td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "_pager.html" %}
+{% endblock %}

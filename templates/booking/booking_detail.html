@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+{% if booking.status == "Confirmed" %}<div class="no-print">{% include "_steps.html" with step=4 %}</div>{% elif booking.status == "Pending" %}{% include "_steps.html" with step=3 %}{% endif %}
+<h1 class="h4">رزرو شماره {{ booking.pk }}</h1>
+{% include "booking/_tickets.html" %}
+<div class="d-flex flex-wrap gap-2 mt-3 no-print">
+{% if booking.status != "Cancelled" %}
+  {% if due > 0 and tickets %}<button type="button" class="btn btn-accent btn-lg" data-bs-toggle="modal" data-bs-target="#gateway">ادامه به پرداخت</button>{% endif %}
+  {% if booking.status == "Confirmed" and tickets %}<button type="button" class="btn btn-primary" data-print>چاپ / ذخیره PDF بلیت</button>{% endif %}
+  <form method="post" action="{% url 'booking:cancel' booking.pk %}" data-confirm="رزرو لغو و صندلی‌ها آزاد شوند؟">{% csrf_token %}<button class="btn btn-outline-danger">لغو رزرو</button></form>
+{% endif %}
+</div>
+{% if booking.status != "Cancelled" and due > 0 and tickets %}
+<p class="small text-muted mt-2">برای پرداخت حضوری، شماره رزرو را به آژانس بدهید.</p>
+<div class="modal fade" id="gateway" tabindex="-1" aria-labelledby="gateway-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content gateway">
+    <div class="modal-header"><h2 class="modal-title h5" id="gateway-title">درگاه پرداخت آزمایشی</h2><button type="button" class="btn-close btn-close-white m-0 me-auto" data-bs-dismiss="modal" aria-label="بستن"></button></div>
+    <div class="modal-body text-center"><p>پذیرنده: پرواز لند · رزرو <bdi>{{ booking.pk }}</bdi></p><p class="amount"><bdi>{{ due }}</bdi> <small>دلار</small></p>
+      <p class="small text-muted">این شبیه‌سازی است؛ هیچ اطلاعات کارتی دریافت نمی‌شود.</p></div>
+    <div class="modal-footer"><form method="post" class="w-100" action="{% url 'booking:pay' booking.pk %}">{% csrf_token %}<button class="btn btn-accent btn-lg w-100">تأیید پرداخت</button></form></div>
+  </div></div>
+</div>
+{% endif %}
+{% endblock %}

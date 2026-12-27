@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4"><span dir="ltr">Q{{ number }}</span>: {{ title }}</h1>
+{% if form %}<form method="get" class="panel row g-3 align-items-end">{% include "_form.html" with col="col-md-4" %}<div class="col-md-3"><button class="btn btn-primary">اجرای گزارش</button></div></form>{% endif %}
+{% if ran %}
+  {% if note %}<div class="alert alert-warning">{{ note }}</div>{% endif %}
+  <p>{{ rows|length }} سطر.
+    {% if matches %}<span class="text-success">نتیجه ORM با SQL معادل یکسان است.</span>{% else %}<span class="text-danger">نتیجه ORM با SQL معادل تفاوت دارد.</span>{% endif %}</p>
+  <div class="table-responsive panel"><table class="table table-sm table-striped">
+    <thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in rows %}<tr>{% for v in row %}<td>{{ v|default_if_none:"-" }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="12">نتیجه‌ای نیست.</td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endif %}
+<details class="mt-3"><summary>SQL معادل</summary><pre dir="ltr" class="panel">{{ sql }}</pre></details>
+{% endblock %}

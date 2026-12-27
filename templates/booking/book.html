@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "_steps.html" with step=2 %}
+<h1 class="h4">رزرو پرواز {{ flight.flight_number }}</h1>
+<article class="panel">{% include "_route.html" %}</article>
+<div class="row g-4">
+  <form method="post" class="col-lg-7" id="booking-form" novalidate>
+    {% csrf_token %}{{ formset.management_form }}
+    {% if formset.non_form_errors %}<div class="alert alert-danger">{{ formset.non_form_errors }}</div>{% endif %}
+    <div id="passengers">{% for passenger in formset %}{% include "booking/_passenger.html" %}{% endfor %}</div>
+    <template id="passenger-template">{% with passenger=formset.empty_form %}{% include "booking/_passenger.html" %}{% endwith %}</template>
+    <button type="button" class="btn btn-outline-primary mb-3" id="add-passenger">+ افزودن مسافر</button>
+    <div class="panel summary"><h2 class="h6">خلاصه سفر</h2><ul id="summary-list"></ul>
+      <div class="summary-total"><span>مبلغ کل</span><strong><bdi id="summary-total">0.00</bdi> دلار</strong></div>
+      <button class="btn btn-accent btn-lg w-100">ثبت رزرو و ادامه</button></div>
+  </form>
+  <div class="col-lg-5">{% include "_seatmap.html" %}</div>
+</div>
+{% endblock %}

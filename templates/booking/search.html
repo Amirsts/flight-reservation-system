@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block hero %}
+<header class="hero" style="background-image:url('{% static 'img/hero.svg' %}')">
+  <div class="container"><h1>سفر بعدی شما از اینجا شروع می‌شود</h1><p>بهترین پرواز را انتخاب کنید، مقایسه کنید و با خیال راحت سفر کنید.</p></div>
+</header>
+{% endblock %}
+{% block content %}
+<form method="get" class="search-card row g-3 align-items-end">
+  {% include "_form.html" with col="col-md-3" %}
+  <div class="col-md-3"><button class="btn btn-accent btn-lg w-100">جستجوی پرواز</button></div>
+  <div class="col-12"><button type="button" class="btn btn-sm btn-link p-0" id="swap">⇄ جابه‌جایی مبدأ و مقصد</button></div>
+</form>
+{% if not form.is_bound %}
+<section class="mb-4"><h2 class="h4 mb-3">مقصدهای محبوب</h2>
+  <div class="row g-3">
+  {% for a in form.destination.field.queryset %}
+    {% if a.iata_code == "IST" or a.iata_code == "DXB" or a.iata_code == "SYZ" or a.iata_code == "MHD" %}
+    <div class="col-6 col-lg-3"><a class="dest" href="?destination={{ a.pk }}"><img src="{% static 'img/dest-' %}{{ a.iata_code }}.svg" alt=""><span><strong>{{ a.city }}</strong><small>{{ a.country }}</small></span></a></div>
+    {% endif %}
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+<div class="row g-4">
+  {% if flights %}<aside class="col-lg-3"><div class="panel filters" id="filters">
+    <label class="form-label" for="sort">مرتب‌سازی</label>
+    <select class="form-select mb-3" id="sort"><option value="time">زودترین حرکت</option><option value="price">ارزان‌ترین</option><option value="duration">کوتاه‌ترین</option></select>
+    <label class="form-label" for="period">ساعت حرکت (UTC)</label>
+    <select class="form-select mb-3" id="period"><option value="">همه ساعت‌ها</option><option value="0-12">صبح (۰ تا ۱۲)</option><option value="12-18">بعدازظهر (۱۲ تا ۱۸)</option><option value="18-24">شب (۱۸ تا ۲۴)</option></select>
+    <label class="form-label" for="max-price">حداکثر قیمت: <bdi id="max-price-label"></bdi> دلار</label>
+    <input type="range" class="form-range mb-3" id="max-price">
+    <fieldset id="airlines"><legend class="form-label fs-6">ایرلاین</legend></fieldset>
+  </div></aside>{% endif %}
+  <section class="{% if flights %}col-lg-9{% else %}col-12{% endif %}">
+    <h2 class="h4 mb-3">پروازها</h2>
+    <div id="results">
+    {% for flight in flights %}
+      <article class="flight-card" data-price="{{ flight.base_price|stringformat:'s' }}" data-dep="{{ flight.departure_time|date:'c' }}" data-arr="{{ flight.arrival_time|date:'c' }}" data-airline="{{ flight.aircraft.airline.name }}">
+        <div class="flight-main"><div class="airline"><span class="airline-badge" dir="ltr">{{ flight.aircraft.airline.code }}</span>{{ flight.aircraft.airline.name }} <small>{{ flight.aircraft.model }}</small></div>
+          {% include "_route.html" %}</div>
+        <div class="flight-buy"><small>شروع قیمت</small><strong><bdi>{{ flight.base_price }}</bdi></strong><small>دلار</small>
+          <small class="free-seats" data-capacity="{{ flight.aircraft.capacity }}" data-taken="{{ flight.tickets.count }}"></small>
+          <a class="btn btn-primary" href="{% url 'booking:flight' flight.pk %}">انتخاب پرواز</a></div>
+      </article>
+    {% empty %}
+      <p class="empty">پروازی با این مشخصات پیدا نشد. تاریخ را خالی بگذارید تا همه پروازهای آینده را ببینید.</p>
+    {% endfor %}
+    </div>
+    <p class="empty" id="no-match" hidden>با این فیلترها پروازی نماند؛ فیلترها را تغییر دهید.</p>
+  </section>
+</div>
+{% endblock %}

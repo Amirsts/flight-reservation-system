@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+{% if form %}<form method="post" class="panel narrow row g-3">{% csrf_token %}<h1 class="h4">پروفایل</h1>
+  {% include "_form.html" %}<div><button class="btn btn-primary">ذخیره پروفایل</button></div></form>
+{% else %}<p class="empty">این حساب (کارکنان) به رکورد مشتری متصل نیست.</p>{% endif %}
+{% endblock %}

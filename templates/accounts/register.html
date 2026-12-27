@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="panel narrow row g-3">{% csrf_token %}<h1 class="h4">ثبت‌نام</h1>
+  {% include "_form.html" %}<div><button class="btn btn-primary">ساخت حساب</button></div>
+</form>
+{% endblock %}

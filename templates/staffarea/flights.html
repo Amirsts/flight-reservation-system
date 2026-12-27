@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h1 class="h4">مدیریت پروازها</h1><a class="btn btn-accent" href="{% url 'staff:flight_new' %}">پرواز جدید</a></div>
+<div class="table-responsive panel"><table class="table align-middle">
+  <thead><tr><th>پرواز</th><th>مسیر</th><th>حرکت (UTC)</th><th>وضعیت</th><th>قیمت پایه (دلار)</th><th></th></tr></thead>
+  <tbody>{% for f in page %}<tr><td>{{ f.flight_number }}</td><td dir="ltr">{{ f.departure_airport.iata_code }} - {{ f.arrival_airport.iata_code }}</td>
+    <td dir="ltr">{{ f.departure_time|date:"Y-m-d H:i" }}</td><td>{{ f.status }}</td><td>{{ f.base_price }}</td>
+    <td><a href="{% url 'staff:flight_edit' f.pk %}">ویرایش</a></td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "_pager.html" %}
+{% endblock %}

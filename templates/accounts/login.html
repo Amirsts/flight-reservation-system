@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="panel narrow row g-3">{% csrf_token %}<h1 class="h4">ورود</h1>
+  {% include "_form.html" %}<input type="hidden" name="next" value="{{ next }}">
+  <div><button class="btn btn-primary">ورود</button> <a href="{% url 'accounts:register' %}">ساخت حساب</a></div>
+</form>
+{% endblock %}

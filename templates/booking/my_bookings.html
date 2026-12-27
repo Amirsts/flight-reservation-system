@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">رزروهای من</h1>
+{% for b in bookings %}
+  <a class="booking-card" href="{% url 'booking:detail' b.pk %}">
+    <span class="booking-icon">{% include "_plane.html" %}</span>
+    <span><strong>رزرو <bdi>{{ b.pk }}</bdi></strong><small><bdi>{{ b.booking_date|date:"Y-m-d H:i" }}</bdi> UTC · <bdi>{{ b.ticket_count }}</bdi> بلیت</small></span>
+    <span class="status status-{{ b.status }}" title="{{ b.status }}">{% if b.status == "Confirmed" %}تأیید شده{% elif b.status == "Cancelled" %}لغو شده{% else %}در انتظار پرداخت{% endif %}</span>
+  </a>
+{% empty %}<p class="empty">هنوز رزروی ندارید. <a href="{% url 'booking:search' %}">یک پرواز پیدا کنید</a>.</p>{% endfor %}
+{% endblock %}

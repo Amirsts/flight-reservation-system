@@ -1,0 +1,7 @@
+{% if page.paginator.num_pages > 1 %}
+<nav class="d-flex gap-2 align-items-center">
+  {% if page.has_previous %}<a class="btn btn-sm btn-outline-primary" href="?page={{ page.previous_page_number }}{% if status %}&status={{ status }}{% endif %}">قبلی</a>{% endif %}
+  <span>صفحه {{ page.number }} از {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-sm btn-outline-primary" href="?page={{ page.next_page_number }}{% if status %}&status={{ status }}{% endif %}">بعدی</a>{% endif %}
+</nav>
+{% endif %}

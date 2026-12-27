@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "_steps.html" with step=1 %}
+<h1 class="h4">جزئیات پرواز</h1>
+<article class="panel">{% include "_route.html" %}
+  <div class="flight-meta"><span>{{ flight.aircraft.airline.name }}</span><span>{{ flight.aircraft.model }}</span><span class="status">{{ flight.status }}</span>
+  {% if bookable %}<a class="btn btn-accent btn-lg" href="{% url 'booking:book' flight.pk %}">رزرو این پرواز</a>{% endif %}</div>
+</article>
+{% if bookable %}{% include "_seatmap.html" with readonly=True %}{% else %}<p class="empty">رزرو این پرواز امکان‌پذیر نیست.</p>{% endif %}
+{% endblock %}

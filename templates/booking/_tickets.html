@@ -1,0 +1,24 @@
+<div class="totals">
+  <div><small>وضعیت</small><span class="status status-{{ booking.status }}" title="{{ booking.status }}">{% if booking.status == "Confirmed" %}تأیید شده{% elif booking.status == "Cancelled" %}لغو شده{% else %}در انتظار پرداخت{% endif %}</span></div>
+  <div><small>مبلغ بلیت‌ها</small><span><bdi>{{ total }}</bdi> دلار</span></div><div><small>پرداخت‌شده</small><span><bdi>{{ paid }}</bdi> دلار</span></div><div><small>مانده</small><strong><bdi>{{ due }}</bdi> دلار</strong></div>
+</div>
+{% for t in tickets %}
+  <article class="boarding-pass">
+    <div class="pass-main">
+      <div class="pass-head"><span>{% include "_plane.html" %} {{ t.flight.aircraft.airline.name }}</span><span>کارت پرواز · بلیت <bdi>{{ t.pk }}</bdi></span></div>
+      <h2 class="h5">{{ t.passenger.first_name }} {{ t.passenger.last_name }}</h2>
+      {% include "_route.html" with flight=t.flight %}
+      {% if t.flight.status == "Cancelled" %}<strong class="text-danger">این پرواز لغو شده است</strong>{% endif %}
+    </div>
+    <div class="pass-stub"><span>صندلی</span><strong dir="ltr">{{ t.seat_number }}</strong><span>{{ t.price }} دلار</span><div class="barcode" aria-hidden="true"></div></div>
+  </article>
+{% empty %}<p class="empty">این رزرو بلیت فعالی ندارد.</p>{% endfor %}
+{% if payments %}
+<div class="no-print"><h2 class="h5 mt-4">پرداخت‌ها</h2>
+<div class="table-responsive panel"><table class="table">
+  <thead><tr><th>مبلغ (دلار)</th><th>تاریخ (UTC)</th><th>روش</th><th>مرجع</th></tr></thead>
+  <tbody>{% for p in payments %}<tr><td>{{ p.amount }}</td><td dir="ltr" class="text-end">{{ p.payment_date|date:"Y-m-d H:i" }}</td>
+    {% if p.online %}<td>آنلاین ({{ p.online.gateway_name }})</td><td dir="ltr">{{ p.online.transaction_ref }}</td>
+    {% else %}<td>حضوری ({{ p.cash.agency_name }})</td><td dir="ltr">{{ p.cash.receipt_number }}</td>{% endif %}</tr>{% endfor %}</tbody>
+</table></div></div>
+{% endif %}

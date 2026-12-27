@@ -1,0 +1,12 @@
+<div class="fuselage">
+  <div class="cockpit" aria-hidden="true"><span></span><span></span></div>
+  <p class="small text-muted text-center mb-2"><span class="seat legend"></span> آزاد <span class="seat legend taken"></span> گرفته‌شده <span class="seat legend selected"></span> انتخاب شما</p>
+  {% for section in sections %}
+    <h3 class="section-title"><bdi>{{ section.name }}</bdi><span>قیمت <bdi>{{ section.price }}</bdi> دلار · آزاد: <bdi>{{ section.free }}</bdi></span></h3>
+    {% for row, seats in section.rows %}
+      <div class="seat-row row-{{ section.name }}" data-n="{{ seats|length }}" dir="ltr"><span class="row-no">{{ row }}</span>
+        {% for seat in seats %}<button type="button" class="seat{% if seat.taken %} taken{% endif %}" data-seat="{{ seat.number }}" {% if seat.taken or readonly %}disabled{% endif %} title="{{ seat.number }} - {{ section.name }} - {{ section.price }}{% if seat.taken %} (گرفته‌شده){% endif %}">{{ seat.number }}</button>{% endfor %}
+      </div>
+    {% endfor %}
+  {% endfor %}
+</div>
